@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Students</title>
+
+    <style>
+
+        body{
+            background:linear-gradient(to right,#007bff,#00c6ff);
+            text-align:center;
+            font-family:Arial;
+            color:white;
+        }
+        .top-btn{
+            margin-top:20px;
+            margin-bottom:20px;
+         }
+        .top-btn a{
+            background:#007bff;
+            color:white;
+            padding:12px 25px;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+            display:inline-block;
+        }
+       .top-btn a:hover{
+        background:#0056b3;
+      }
+        table{
+            width:90%;
+            margin:auto;
+            background:white;
+                color:black;
+            border-collapse:collapse;
+        }
+        th,td{
+            border:1px solid gray;
+            padding:12px;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<br>
+
+<div class="top-btn">
+    <div class="top-btn">
+        <a href="/home/">Back Home</a>
+</div>
+
+<h1>Students List</h1>
+    
+<table border="1" width="100%" style="border-collapse:collapse; text-align:center;">
+    <thead style="background:#007bff; color:white;">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Class</th>
+            <th>Authorized</th>
+        </tr>
+    </thead>
+<tbody>
+        {% for student in students %}
+        <tr style="background:white;">
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.student_class }}</td>
+
+            <td>
+                {% if student.authorized %}
+                    <span style="color:limegreen; font-size:24px; font-weight:bold;">✔</span>
+                {% else %}
+                    <form method="POST" action="{% url 'authorize_student' student.id %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                            style="
+                                background:#28a745;
+                                color:white;
+                                border:none;
+                                padding:8px 18px;
+                                border-radius:6px;
+                                cursor:pointer;
+                                font-weight:bold;">
+                            Authorize
+                        </button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

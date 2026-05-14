@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>FaceTrack AI</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial, sans-serif;
+            background:linear-gradient(to right,#0072ff,#00c6ff);
+            height: 75px vh;
+            overflow:hidden;
+        }
+
+        /* Navbar */
+
+        .navbar{
+            width: 75px;
+            padding:18px 40px;
+            background:rgba(0,0,0,0.15);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-sizing:border-box;
+        }
+
+        .logo{
+            color:white;
+            font-size:30px;
+            font-weight:bold;
+        }
+
+        .logout-btn{
+            text-decoration:none;
+            background:red;
+            color:white;
+            padding:10px 20px;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .logout-btn:hover{
+            background:darkred;
+        }
+
+        /* Main Content */
+
+        .container{
+            text-align:center;
+            color:white;
+            margin-top:90px;
+        }
+
+        .title{
+            font-size:70px;
+            font-weight:bold;
+            line-height:1.2;
+        }
+
+        .subtitle{
+            margin-top:30px;
+            font-size:24px;
+        }
+
+        /* Buttons */
+
+        .button-container{
+            margin-top:70px;
+        }
+
+        .home-btn{
+            display:inline-block;
+            width:260px;
+            margin:15px;
+            padding:20px;
+            background:white;
+            color:#0072ff;
+            text-decoration:none;
+            font-size:22px;
+            font-weight:bold;
+            border-radius:10px;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.2);
+            transition:0.3s;
+        }
+
+        .home-btn:hover{
+            transform:scale(1.05);
+            background:#f2f2f2;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            FaceTrack AI
+        </div>
+
+        <a href="/logout/" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- Main Section -->
+
+    <div class="container">
+
+        <div class="title">
+            Welcome to the Face-Based Attendance System
+        </div>
+
+        <div class="subtitle">
+            Manage student registrations, attendance details,
+            and face recognition efficiently.
+        </div>
+
+        <div class="button-container">
+
+            <a href="/register/" class="home-btn">
+                👤 Student Registration
+            </a>
+
+            <a href="/students/" class="home-btn">
+                👥 View / Authorize Students
+            </a>
+
+            <a href="/attendance/" class="home-btn">
+                📷 Mark Attendance
+            </a>
+
+            <a href="/records/" class="home-btn">
+                📋 Attendance Details
+            </a>
+
+        </div>
+</body>
+</html>

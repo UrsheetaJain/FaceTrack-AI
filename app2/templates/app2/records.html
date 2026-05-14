@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+
+    <style>
+        body{
+            background:linear-gradient(to right,#007bff,#00c6ff);
+            text-align:center;
+            font-family:Arial;
+            color:white;
+            margin:0;
+            padding:0;
+        }
+        .top-btn{
+        margin-top:20px;
+        margin-bottom:20px;
+    }
+    .top-btn a{
+        background:#007bff;
+        color:white;
+        padding:12px 25px;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+        display:inline-block;
+    }
+
+
+
+
+    .top-btn a:hover{
+        background:#0056b3;
+    }
+
+        h1{
+            margin-bottom:25px;
+            font-size:48px;
+        }
+
+        table{
+            width:95%;
+            margin:auto;
+            background:white;
+            color:black;
+            border-collapse:collapse;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        th,td{
+            border:1px solid gray;
+            padding:14px;
+            font-size:18px;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        tr:nth-child(even){
+            background:#f2f2f2;
+        }
+
+        tr:hover{
+            background:#d9f2ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-btn">
+        <a href="/home/">Back Home</a>
+    </div>
+
+    <h1>Attendance Records</h1>
+
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.student.name }}</td>
+            <td>{{ record.date }}</td>
+            <td>{{ record.check_in }}</td>
+
+            <td>
+                {% if record.check_out %}
+                    {{ record.check_out }}
+                {% else %}
+                    Not Checked Out
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No Attendance Records Found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

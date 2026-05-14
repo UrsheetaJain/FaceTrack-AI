@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration - FaceTrack AI</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+            text-align: center;
+        }
+
+        .top-btn {
+            margin-top: 20px;
+        }
+
+        .top-btn a {
+            background: #007bff;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 500px;
+            margin: 40px auto;
+            background: #f2f2f2;
+            color: black;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 48px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        input {
+            width: 90%;
+            padding: 15px;
+            margin: 12px 0;
+            font-size: 18px;
+            border: 1px solid gray;
+            border-radius: 8px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px 30px;
+            font-size: 18px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-btn">
+        <a href="/home/">Back Home</a>
+    </div>
+
+    <h1>FaceTrack AI</h1>
+
+    <div class="container">
+        <h2>Student Registration</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Enter Student Name" required>
+
+            <input type="email" name="email" placeholder="Enter Email Address" required>
+
+            <input type="text" name="phone" placeholder="Enter Phone Number" required>
+
+            <input type="text" name="student_class" placeholder="Enter Class" required>
+
+            <button type="submit">Submit Registration</button>
+        </form>
+        {% if error %}
+        <p style="color:yellow; font-size:20px; font-weight:bold;">
+         {{ error }}
+        </p>
+        {% endif %}
+    </div>
+</body>
+</html>

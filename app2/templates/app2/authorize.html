@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Authorize</title>
+
+<style>
+
+body{
+    background:linear-gradient(to right,#007bff,#00c6ff);
+    text-align:center;
+    font-family:Arial;
+    color:white;
+}
+    .top-btn{
+        margin-top:20px;
+        margin-bottom:20px;
+    }
+    .top-btn a{
+        background:#007bff;
+        color:white;
+        padding:12px 25px;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+        display:inline-block;
+    }
+
+
+    .top-btn a:hover{
+        background:#0056b3;
+    }
+
+     button{
+     padding:12px 25px;
+     margin-top:20px;
+     border:none;
+     border-radius:8px;
+     background:#007bff;
+     color:white;
+     font-size:16px;
+     font-weight:bold;
+     cursor:pointer;
+    }
+    button:hover{
+     background:#0056b3;
+    }
+   .btn-group{
+     margin-top:20px;
+    }
+
+    th,td{
+      border:1px solid gray;
+      padding:12px;
+     }
+
+table{
+    width:90%;
+    margin:auto;
+    background:white;
+    color:black;
+    border-collapse:collapse;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<br>
+ <!-- BACK BUTTON -->
+ <div class="top-btn">
+     <a href="/home/">Back Home</a>
+ </div>
+
+<h1>Authorize Students</h1>
+
+<table>
+
+<tr>
+
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.email }}</td>
+
+<td>
+
+{% if student.authorized %}
+✅ Authorized
+{% else %}
+❌ Not Authorized
+{% endif %}
+
+</td>
+
+<td>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="hidden" name="student_id" value="{{ student.id }}">
+
+<button type="submit">Authorize</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
